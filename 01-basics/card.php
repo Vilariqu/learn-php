@@ -5,32 +5,32 @@ vilariqu@pop-os:~/learn/php$ cd 01-basics
 vilariqu@pop-os:~/learn/php/01-basics$ touch card.php
 */
 
-CONST NAME = 'FUNPAY';
+CONST SHOP_NAME = 'FUNPAY';
 $item = 'Аккаунт';
 $price = 2000;
-$discount = 85;
-$total = $price * $discount / 100;
-$instock = true ? 'Да' : 'Нет';
+$discount = 10;
+$total = $price - $price * $discount / 100;
+$instock = false;
 $rating = 3.66;
 
-echo "<h1>". NAME . "</h1>";
+echo "<h1>". SHOP_NAME . "</h1>";
 echo "<br>";
 echo "Товар: $item";
 echo "<br>";
-echo "Цена: " . $price;
+echo "Цена: " . $price . " руб";
 echo "<br>";
-echo "Цена со скидкой: $total";
+echo "Цена со скидкой: $total руб";
 echo "<br>";
-echo "В наличии: $instock";
+echo "В наличии: " . ($instock ? "Да" : "Нет");
 echo "<br>";
 echo "Рейтинг: $rating";
 echo "<br>";
 echo "<br>";
-echo var_dump("10" + 5);
+var_dump("10" + 5);
 echo "<br>";
-echo var_dump("10" . 5);
+var_dump("10" . 5);
 echo "<br>";
-echo var_dump($rating);
+var_dump($rating);
 
 
 /*
@@ -49,6 +49,14 @@ vilariqu@pop-os:~/learn/php/01-basics$ /opt/lampp/bin/php -S localhost:8000
 [Mon Nov 16 04:34:47 2026] PHP 8.1.25 Development Server (http://localhost:8000) started
 [Mon Nov 16 04:34:53 2026] [::1]:51316 Accepted
 [Mon Nov 16 04:34:53 2026] [::1]:51316 [200]: GET /
-[Mon Nov 16 04:34:53 2026] [::1]:51316 Closing */
+[Mon Nov 16 04:34:53 2026] [::1]:51316 Closing 
+
+vilariqu@pop-os:~/learn/php/01-basics$ git add .
+vilariqu@pop-os:~/learn/php/01-basics$ git commit -m "Этап 1: Работа с переменными"
+[master eba5d76] Этап 1: Работа с переменными
+ 1 file changed, 54 insertions(+)
+ create mode 100644 01-basics/index.php
+vilariqu@pop-os:~/learn/php/01-basics$
+*/
 
 
