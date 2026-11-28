@@ -36,10 +36,8 @@ $products = [
   ['name' => 'monitor', 'price' => 700, 'in_stock' => true]    
 ];
 
-$total_price = 0;
-$max_price = 0;
-
 function totalPrice($products) {
+  $total_price = 0;
   for ($i = 0; $i < count($products); $i++) :
     $total_price += $products[$i]['price'];
   endfor;
@@ -47,6 +45,7 @@ function totalPrice($products) {
 }
 
 function mostExpensive($products) {
+  $max_price = $products[0];
   foreach ($products as $product) :
     if ($product['price'] > $max_price['price'] ) :
       $max_price = $product;
