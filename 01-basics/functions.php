@@ -56,7 +56,7 @@ function mostExpensive($products) {
 
 $total_price = formatPrice(totalPrice($products));
 echo "Сумма:  " . $total_price;
-echo "<br>";
+echo "<br>";  
 $max_price = mostExpensive($products);
 echo "Самый дорогой: " . $max_price['name'];
 

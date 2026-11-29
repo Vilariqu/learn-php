@@ -1,0 +1,83 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: monospace;
+  font-size: 15px;
+}
+
+html {
+  background: rgb(174, 187, 245);
+}
+
+.form__inner {
+  max-width: 400px;
+  height: 300px;
+  margin: 0 auto;
+  border-radius: 25px 10px 25px 10px;
+  background-color: aliceblue;
+  box-shadow: 2px 2px 20px rgb(82, 83, 110);
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.form__item {
+  padding-top: 10px;
+  width: 250px;
+}
+
+.form__item input {
+  border: rgb(13, 45, 73) 2px solid;
+  border-radius: 15px;
+  width: 250px;
+  height: 25px;
+}
+
+.form__item button {
+  padding: 10px;
+  width: 200px;
+  border: none;
+  background-color: rgb(13, 45, 73);
+  font-weight: bold;
+  color: aliceblue;
+  transition: transform 0.3s ease, background-color 0.2s ease-in, color 0.2s ease-in-out;
+}
+
+.form__item button:hover {
+  transform: translateY(-3px);
+  background-color: rgb(181, 188, 250);
+  color: rgb(13, 45, 73); 
+  cursor: pointer;
+}
+
+.form__label {
+  font-weight: bold;
+  color: rgb(13, 45, 73);
+}
+
+.form__errors {
+  color: rgb(70, 2, 2);
+  background-color: rgb(219, 179, 179);
+  border: rgb(212, 41, 41) 2px solid;
+  display: flex;
+  align-items: center;
+  max-width: 400px; 
+  margin: 0 auto;
+  margin-top: 20px;
+  width: 300px
+}
+
+.form__success {
+  color: rgb(2, 70, 8);
+  background-color: rgb(179, 219, 179);
+  border: rgb(47, 212, 41) 2px solid;
+  display: flex;
+  align-items: center;
+  max-width: 400px; 
+  margin: 0 auto;
+  margin-top: 20px;
+  width: 300px
+}
