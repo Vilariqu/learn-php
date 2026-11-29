@@ -1,6 +1,9 @@
 <?php
 $login = '';
 $email = '';
+$errors = [];
+$success = false;
+
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') :
   $login = trim($_POST['login']);
@@ -35,10 +38,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') :
   elseif ($password !== $confirm_password) :
     $errors['confirm_password'] = "Пароли не совпадают";
   endif;
+
+  $success = empty($errors);
+
+endif;
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -47,21 +54,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') :
 </head>
 <body>
   <div class="form__inner">
-
-<?php if (empty($errors)) : ?>
-  <p class="form__success">
-    <?= "Регистрация прошла успешно!"; ?>
-  </p>
-  <?php else : ?>
-  <ul class="form__errors">
-    <?php foreach($errors as $value) : ?>
-      <li><?= $value ?></li>
-    <?php endforeach; ?>
-  </ul>
-<?php
-  endif;
-endif;
-?>
+    <?php if ($success) : ?>
+      <p class="form__success">
+        <?= "Регистрация прошла успешно!"; ?>
+      </p>
+      <?php elseif(!empty($errors)) : ?>
+      <ul class="form__errors">
+        <?php foreach($errors as $value) : ?>
+          <li><?= $value ?></li>
+        <?php endforeach; ?>
+      </ul>
+    <?php endif;?>
       <form class= "form__box" action="" method="post">
         <div class="form__item">
           <label class="form__label" for="login">Логин:</label>
