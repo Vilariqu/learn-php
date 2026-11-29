@@ -64,20 +64,20 @@ endif;
 ?>
       <form class= "form__box" action="" method="post">
         <div class="form__item">
-          <label class="form__label" for="login">Логин:</label><br>
-          <input type="text" name="login" id="login" value="<?= htmlspecialchars($login)?>" placeholder=" Пример: vasya23"><br>
+          <label class="form__label" for="login">Логин:</label>
+          <input type="text" name="login" id="login" value="<?= htmlspecialchars($login)?>" placeholder=" Пример: vasya23">
         </div>
         <div class="form__item">
-          <label class="form__label" for="email">Почта:</label><br>
-          <input type="email" name="email" id="email" value="<?= htmlspecialchars($email)?>" placeholder=" Пример: mail@mail.ru"><br>
+          <label class="form__label" for="email">Почта:</label>
+          <input type="email" name="email" id="email" value="<?= htmlspecialchars($email)?>" placeholder=" Пример: mail@mail.ru">
         </div>
         <div class="form__item">
-          <label class="form__label" for="password">Пароль:</label><br>
-          <input type="password" name="password" id="password"><br>
+          <label class="form__label" for="password">Пароль:</label>
+          <input type="password" name="password" id="password">
         </div>
         <div class="form__item">
-          <label class="form__label" for="confirm_password">Подтверждение пароля:</label><br>
-          <input type="password" name="confirm_password" id="confirm_password"><br>
+          <label class="form__label" for="confirm_password">Подтверждение пароля:</label>
+          <input type="password" name="confirm_password" id="confirm_password">
         </div>
         <div class="form__item">
           <button type="submit">Отправить</button>

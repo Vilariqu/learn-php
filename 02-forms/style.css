@@ -10,6 +10,10 @@ html {
   background: rgb(174, 187, 245);
 }
 
+label { 
+  display: block; 
+}
+
 .form__inner {
   max-width: 400px;
   padding: auto;
