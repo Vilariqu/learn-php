@@ -12,7 +12,8 @@ html {
 
 .form__inner {
   max-width: 400px;
-  height: 300px;
+  padding: auto;
+  padding-bottom: 10px;
   margin: 0 auto;
   border-radius: 25px 10px 25px 10px;
   background-color: aliceblue;
@@ -62,7 +63,6 @@ html {
   color: rgb(70, 2, 2);
   background-color: rgb(219, 179, 179);
   border: rgb(212, 41, 41) 2px solid;
-  display: flex;
   align-items: center;
   max-width: 400px; 
   margin: 0 auto;

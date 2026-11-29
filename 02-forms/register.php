@@ -1,4 +1,7 @@
 <?php
+$login = '';
+$email = '';
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') :
   $login = trim($_POST['login']);
   $email = trim($_POST['email']);
@@ -34,41 +37,53 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') :
   endif;
 ?>
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Регистрация</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="form__inner">
+
 <?php if (empty($errors)) : ?>
-  <ul class="form__success">
-    <?= "<li>Регистрация прошла успешно!</li>"; ?>
+  <p class="form__success">
+    <?= "Регистрация прошла успешно!"; ?>
+  </p>
+  <?php else : ?>
+  <ul class="form__errors">
+    <?php foreach($errors as $value) : ?>
+      <li><?= $value ?></li>
+    <?php endforeach; ?>
   </ul>
-  <?php else :
-    foreach($errors as $value) : ?>
-      <ul class="form__errors">
-      <?= "<li>$value</li>" . "<br>"; ?>
-      </ul>
-<?php endforeach;
+<?php
   endif;
 endif;
 ?>
-<link rel="stylesheet" href="style.css">
-<div class="form__inner">
-    <form class= "form__box" action="" method="post">
-      <div class="form__item">
-        <label class="form__label" for="login">Логин:</label><br>
-        <input type="text" name="login" id="login" value="<?= $login?>" placeholder=" Пример: vasya23"><br>
-      </div>
-      <div class="form__item">
-        <label class="form__label" for="email">Почта:</label><br>
-        <input type="text" name="email" id="email" value="<?= $email?>" placeholder=" Пример: mail@mail.ru"><br>
-      </div>
-      <div class="form__item">
-        <label class="form__label" for="password">Пароль:</label><br>
-        <input type="password" name="password" id="password"><br>
-      </div>
-      <div class="form__item">
-        <label class="form__label" for="confirm_password">Подтверждение пароля:</label><br>
-        <input type="password" name="confirm_password" id="confirm_password"><br>
-      </div>
-      <div class="form__item">
-        <button type="submit">Отправить</button>
-      </div>      
-  </form>
-</div>
+      <form class= "form__box" action="" method="post">
+        <div class="form__item">
+          <label class="form__label" for="login">Логин:</label><br>
+          <input type="text" name="login" id="login" value="<?= htmlspecialchars($login)?>" placeholder=" Пример: vasya23"><br>
+        </div>
+        <div class="form__item">
+          <label class="form__label" for="email">Почта:</label><br>
+          <input type="email" name="email" id="email" value="<?= htmlspecialchars($email)?>" placeholder=" Пример: mail@mail.ru"><br>
+        </div>
+        <div class="form__item">
+          <label class="form__label" for="password">Пароль:</label><br>
+          <input type="password" name="password" id="password"><br>
+        </div>
+        <div class="form__item">
+          <label class="form__label" for="confirm_password">Подтверждение пароля:</label><br>
+          <input type="password" name="confirm_password" id="confirm_password"><br>
+        </div>
+        <div class="form__item">
+          <button type="submit">Отправить</button>
+        </div>      
+    </form>
+  </div>
+</body>
+</html>
 
