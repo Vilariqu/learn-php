@@ -1,5 +1,9 @@
 <?php
 session_start();
+if (isset($_SESSION['user_id'])) :
+  header("Location: profile.php");
+  exit;
+endif;
 $errors = $_SESSION['errors'] ?? [];
 $old = $_SESSION['old'] ?? [];
 unset($_SESSION['errors'], $_SESSION['old']);
@@ -27,5 +31,6 @@ unset($_SESSION['errors'], $_SESSION['old']);
       <div class="form__input"><input type="password" name="password" id="password"></div>
     </div>
     <div class="form__btn"><button type="submit">Отправить</button></div>
+    <a href="login.php">Уже есть аккаунт? Войти</a>
   </form>
 </div>

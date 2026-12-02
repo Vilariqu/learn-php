@@ -1,8 +1,10 @@
 <?php
 session_start();
-$login = $_SESSION['login'];
-if (empty($login)) :
-  header("Location: register.php");
+if (!isset($_SESSION['user_id'])) :
+  header("Location: login.php");
   exit;
 endif;
+$login = $_SESSION['login'];
 echo "Привет, " . htmlspecialchars($login) . "!";
+?>
+<form action="handlers/logout.php" method="post"><button type="submit">Выйти</button></form>
