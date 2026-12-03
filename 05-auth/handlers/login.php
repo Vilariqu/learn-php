@@ -11,6 +11,8 @@ $errors = [];
 
 $login = '';
 $password = '';
+$role = '';
+
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') :
   $login = trim($_POST['login']);
@@ -25,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') :
   endif;
 
   if (empty($errors)) :
-    $stmt = $pdo->prepare("SELECT * FROM users WHERE login = ?");
+    $stmt = $pdo->prepare("SELECT users.*, roles.name AS role FROM users JOIN roles ON users.role_id = roles.id WHERE users.login = ?");
     $stmt->execute([$login]);
     $user = $stmt->fetch();
     if (!$user || !password_verify($password, $user['password'])) :
@@ -36,6 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') :
   if (empty($errors)) :
     $_SESSION['user_id'] = $user['id'];
     $_SESSION['login'] = $user['login'];
+    $_SESSION['role'] = $user['role'];
     header("Location: ../profile.php");
     exit;
   else :
